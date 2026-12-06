@@ -78,6 +78,9 @@ body:has(#inspection:target) .check-dock{position:static}
 .record-fields{border:0;margin:0;padding:0;min-width:0}
 .inspection-item{border-bottom:1px solid var(--rule);padding:0 0 6px}
 .inspection-item .check-row{border:0}
+.item-note{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;margin:2px 0 6px;color:var(--muted)}
+.notes.item-note textarea{min-height:44px;font-size:16px;line-height:1.5}
+.photo-item-name{display:none}
 .photo-actions,.photo-inputs-ready #camera-help{display:none}
 .photo-inputs-ready .photo-actions{display:flex;flex-wrap:wrap;gap:4px}
 #camera-help{margin:8px 0 12px}
@@ -134,24 +137,31 @@ dialog:has(.preview-mode:checked){inset:0;margin:0 auto;height:100%;width:min(10
 .preview-mode:checked~.sheet-scroll .track::after{content:"—";color:#727e77}
 .preview-mode:checked~.sheet-scroll .switch input:checked~.track::after{content:"✓";color:var(--pine)}
 .preview-mode:checked~.sheet-scroll .attn input:checked~.track::after{color:#913e1d}
-.preview-mode:checked~.sheet-scroll .notes textarea{height:6em;field-sizing:content;resize:vertical}
-@supports(field-sizing:content){.preview-mode:checked~.sheet-scroll .notes textarea{height:auto;min-height:3em;resize:none}}
+.preview-mode:checked~.sheet-scroll .item-note{display:block;margin:0 0 6px;padding-left:8px;border-left:2px solid var(--rule)}
+.preview-mode:checked~.sheet-scroll .item-note>span:first-child{display:none}
+.preview-mode:checked~.sheet-scroll .item-note:has(textarea:placeholder-shown),
+.preview-mode:checked~.sheet-scroll .snapshot-text-ready .item-note:has(.snapshot-item-note:empty){display:none}
+.preview-mode:checked~.sheet-scroll .item-context .check-row{position:sticky;top:0;z-index:1;background:var(--paper)}
+.preview-mode:checked~.sheet-scroll .item-context{display:flow-root}
+.preview-mode:checked~.sheet-scroll .inspection-item:has(figure) .item-context.can-pin{position:sticky;top:0;z-index:2;background:var(--paper)}
+.preview-mode:checked~.sheet-scroll .item-note textarea{height:4.5em;min-height:1.5em;resize:vertical}
+@supports(field-sizing:content){.preview-mode:checked~.sheet-scroll .item-note textarea{field-sizing:content;height:auto;resize:none}}
 .preview-mode:checked~.sheet-scroll .snapshot-text-ready :is(.dates input,.notes textarea){display:none}
 .preview-mode:checked~.sheet-scroll .snapshot-text-ready .snapshot-value{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
 .preview-mode:checked~.sheet-scroll .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:2px 0 10px}
 .preview-mode:checked~.sheet-scroll .photo-grid figure:only-child{grid-column:1/-1}
 .preview-mode:checked~.sheet-scroll .photo-grid img{width:100%;height:auto;max-height:32vh;object-fit:contain;background:var(--mint);border-radius:3px}
 .preview-mode:checked~.sheet-scroll .photo-grid figcaption{line-height:1.35;color:var(--muted)}
+.preview-mode:checked~.sheet-scroll .photo-item-name{display:block;color:var(--pine)}
+.preview-mode:checked~.sheet-scroll .photo-filename{display:none}
 .wrap{width:min(100% - 32px,560px)}
 .mast{padding:14px 0 10px;font-size:14px}
 #inspection{border:0;padding:20px 0}
 .sheet-head,.sheet-scroll{padding-inline:0}
 .sheet-head h1{font-size:clamp(26px,6vw,34px);line-height:1.25;margin:0 0 10px}
 .record-fields legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.notes{margin-top:14px}
 .record-fields .dates label,.record-fields .notes,.check-row:not(.head)>span:first-child{font-size:16px}
 .dates input,.notes textarea{font-size:16px;line-height:1.5;border-color:#86998e}
-.notes textarea{min-height:64px}
 .photo-actions .photo-picker{border:1px solid var(--pine);border-radius:4px;min-height:44px;font-size:16px}
 .photo-actions .photo-picker span{border:0}
 .photo-actions .camera-start,.photo-actions .photo-picker:has([capture]){background:var(--mint)}
@@ -164,9 +174,6 @@ dialog:has(.preview-mode:checked){inset:0;margin:0 auto;height:100%;width:min(10
 .item-camera:has(video[hidden]) .camera-status{grid-row:2;align-self:stretch;display:grid;align-content:center;padding:12px;background:var(--mint)}
 .preview-action{margin-top:20px}
 .preview-action .press{justify-content:center;width:100%;min-height:48px;font-size:16px}
-.preview-mode:checked~.sheet-scroll .notes{margin-top:8px}
-.preview-mode:checked~.sheet-scroll .record-fields{display:flex;flex-direction:column}
-.preview-mode:checked~.sheet-scroll .notes{order:1}
 .preview-mode:checked~.sheet-scroll .check-row:not(.head)>span:first-child{font-size:14px}
 </style>
 </head>
@@ -179,9 +186,7 @@ dialog:has(.preview-mode:checked){inset:0;margin:0 auto;height:100%;width:min(10
 <header class="snapshot"><div class="snapshot-bar"><span>株式会社リベスト</span><label id="preview-back" for="preview-mode">入力に戻る</label></div><h2>空き家の見回り記録</h2></header>
 <fieldset class="record-fields" id="record-fields"><legend>今回の点検</legend>
 <div class="dates"><label>訪問日<input type="date" id="visit" autocomplete="off"><span class="snapshot-value" id="snapshot-visit"></span></label><label>次の訪問日<input type="date" id="next" autocomplete="off"><span class="snapshot-value" id="snapshot-next"></span></label></div>
-<label class="notes">ひとことメモ<textarea id="memo" autocomplete="off" rows="2" placeholder="例：台所の下に水漏れ"></textarea><span class="snapshot-value" id="snapshot-memo"></span></label>
-<div class="check-table"><div class="check-row head" aria-hidden="true"><span>確認項目</span><span>済</span><span>要対応</span></div><div id="rows"><p class="record-help" id="camera-help">このプレビューでは撮影できません。写真付きの点検には、手順書をブラウザで開いてください。</p><div class="inspection-item" data-item="roof"><div class="check-row"><span>瓦のずれ・塀の傾き</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="0-done" aria-label="瓦のずれ・塀の傾き・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="0-attention" aria-label="瓦のずれ・塀の傾き・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="瓦のずれ・塀の傾きの写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="瓦のずれ・塀の傾きの写真を選ぶ"></label></div><div class="photo-grid" aria-label="瓦のずれ・塀の傾きの写真"></div></div><div class="inspection-item" data-item="path"><div class="check-row"><span>郵便物・通路</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="1-done" aria-label="郵便物・通路・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="1-attention" aria-label="郵便物・通路・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="郵便物・通路の写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="郵便物・通路の写真を選ぶ"></label></div><div class="photo-grid" aria-label="郵便物・通路の写真"></div></div><div class="inspection-item" data-item="ventilation"><div class="check-row"><span>室内の換気</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="2-done" aria-label="室内の換気・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="2-attention" aria-label="室内の換気・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="室内の換気の写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="室内の換気の写真を選ぶ"></label></div><div class="photo-grid" aria-label="室内の換気の写真"></div></div><div class="inspection-item" data-item="drain"><div class="check-row"><span>排水・水漏れ</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="3-done" aria-label="排水・水漏れ・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="3-attention" aria-label="排水・水漏れ・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="排水・水漏れの写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="排水・水漏れの写真を選ぶ"></label></div><div class="photo-grid" aria-label="排水・水漏れの写真"></div></div><div class="inspection-item" data-item="stains"><div class="check-row"><span>天井・窓際の雨じみ</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="4-done" aria-label="天井・窓際の雨じみ・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="4-attention" aria-label="天井・窓際の雨じみ・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="天井・窓際の雨じみの写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="天井・窓際の雨じみの写真を選ぶ"></label></div><div class="photo-grid" aria-label="天井・窓際の雨じみの写真"></div></div><div class="inspection-item" data-item="locks"><div class="check-row"><span>止水・窓と玄関の施錠</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="5-done" aria-label="止水・窓と玄関の施錠・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="5-attention" aria-label="止水・窓と玄関の施錠・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="止水・窓と玄関の施錠の写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="止水・窓と玄関の施錠の写真を選ぶ"></label></div><div class="photo-grid" aria-label="止水・窓と玄関の施錠の写真"></div></div></div></div>
-
+<div class="check-table"><div class="check-row head" aria-hidden="true"><span>確認項目</span><span>済</span><span>要対応</span></div><div id="rows"><p class="record-help" id="camera-help">このプレビューでは撮影できません。写真付きの点検には、手順書をブラウザで開いてください。</p><div class="inspection-item" data-item="roof"><div class="item-context"><div class="check-row"><span>瓦のずれ・塀の傾き</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="0-done" aria-label="瓦のずれ・塀の傾き・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="0-attention" aria-label="瓦のずれ・塀の傾き・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><label class="notes item-note" for="note-roof"><span>ひとこと</span><textarea class="item-note-input" id="note-roof" rows="1" autocomplete="off" placeholder=" " aria-label="瓦のずれ・塀の傾きのひとこと"></textarea><span class="snapshot-value snapshot-item-note"></span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="瓦のずれ・塀の傾きの写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="瓦のずれ・塀の傾きの写真を選ぶ"></label></div><div class="photo-grid" aria-label="瓦のずれ・塀の傾きの写真"></div></div><div class="inspection-item" data-item="path"><div class="item-context"><div class="check-row"><span>郵便物・通路</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="1-done" aria-label="郵便物・通路・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="1-attention" aria-label="郵便物・通路・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><label class="notes item-note" for="note-path"><span>ひとこと</span><textarea class="item-note-input" id="note-path" rows="1" autocomplete="off" placeholder=" " aria-label="郵便物・通路のひとこと"></textarea><span class="snapshot-value snapshot-item-note"></span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="郵便物・通路の写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="郵便物・通路の写真を選ぶ"></label></div><div class="photo-grid" aria-label="郵便物・通路の写真"></div></div><div class="inspection-item" data-item="ventilation"><div class="item-context"><div class="check-row"><span>室内の換気</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="2-done" aria-label="室内の換気・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="2-attention" aria-label="室内の換気・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><label class="notes item-note" for="note-ventilation"><span>ひとこと</span><textarea class="item-note-input" id="note-ventilation" rows="1" autocomplete="off" placeholder=" " aria-label="室内の換気のひとこと"></textarea><span class="snapshot-value snapshot-item-note"></span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="室内の換気の写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="室内の換気の写真を選ぶ"></label></div><div class="photo-grid" aria-label="室内の換気の写真"></div></div><div class="inspection-item" data-item="drain"><div class="item-context"><div class="check-row"><span>排水・水漏れ</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="3-done" aria-label="排水・水漏れ・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="3-attention" aria-label="排水・水漏れ・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><label class="notes item-note" for="note-drain"><span>ひとこと</span><textarea class="item-note-input" id="note-drain" rows="1" autocomplete="off" placeholder=" " aria-label="排水・水漏れのひとこと"></textarea><span class="snapshot-value snapshot-item-note"></span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="排水・水漏れの写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="排水・水漏れの写真を選ぶ"></label></div><div class="photo-grid" aria-label="排水・水漏れの写真"></div></div><div class="inspection-item" data-item="stains"><div class="item-context"><div class="check-row"><span>天井・窓際の雨じみ</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="4-done" aria-label="天井・窓際の雨じみ・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="4-attention" aria-label="天井・窓際の雨じみ・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><label class="notes item-note" for="note-stains"><span>ひとこと</span><textarea class="item-note-input" id="note-stains" rows="1" autocomplete="off" placeholder=" " aria-label="天井・窓際の雨じみのひとこと"></textarea><span class="snapshot-value snapshot-item-note"></span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="天井・窓際の雨じみの写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="天井・窓際の雨じみの写真を選ぶ"></label></div><div class="photo-grid" aria-label="天井・窓際の雨じみの写真"></div></div><div class="inspection-item" data-item="locks"><div class="item-context"><div class="check-row"><span>止水・窓と玄関の施錠</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="5-done" aria-label="止水・窓と玄関の施錠・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="5-attention" aria-label="止水・窓と玄関の施錠・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><label class="notes item-note" for="note-locks"><span>ひとこと</span><textarea class="item-note-input" id="note-locks" rows="1" autocomplete="off" placeholder=" " aria-label="止水・窓と玄関の施錠のひとこと"></textarea><span class="snapshot-value snapshot-item-note"></span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="止水・窓と玄関の施錠の写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="止水・窓と玄関の施錠の写真を選ぶ"></label></div><div class="photo-grid" aria-label="止水・窓と玄関の施錠の写真"></div></div></div></div>
 <div class="preview-action"><label id="preview-open" class="press" for="preview-mode">スクショ用に表示</label><small>表示した点検表をスマホでスクリーンショットしてください。</small></div>
 </fieldset>
 </div></div></section></main>
@@ -192,6 +197,19 @@ dialog:has(.preview-mode:checked){inset:0;margin:0 auto;height:100%;width:min(10
   const mode = document.getElementById('preview-mode');
   const scroller = sheet.querySelector('.sheet-scroll');
   const fields = document.getElementById('record-fields');
+  const contexts = Array.from(fields.querySelectorAll('.item-context'));
+  // A short note can stay in view above a gallery. A long note needs to scroll in full.
+  function sizePhotoHeaders() {
+    if (!mode.checked) return;
+    for (const context of contexts) {
+      context.classList.toggle('can-pin', context.offsetHeight <= scroller.clientHeight / 3);
+    }
+  }
+  if ('ResizeObserver' in window) {
+    const sizes = new ResizeObserver(sizePhotoHeaders);
+    sizes.observe(scroller);
+    for (const context of contexts) sizes.observe(context);
+  } else window.addEventListener('resize', sizePhotoHeaders);
   for (const id of ['preview-open','preview-back']) {
     const action = document.getElementById(id);
     action.setAttribute('role','button');
@@ -205,12 +223,16 @@ dialog:has(.preview-mode:checked){inset:0;margin:0 auto;height:100%;width:min(10
   }
   mode.addEventListener('change', () => {
     if (mode.checked) {
-      for (const key of ['visit','next','memo']) {
+      for (const key of ['visit','next']) {
         const value = document.getElementById(key).value;
-        document.getElementById('snapshot-' + key).textContent =
-          (key === 'memo' ? value : value.split('-').join('/')) || '—';
+        document.getElementById('snapshot-' + key).textContent = value.split('-').join('/') || '—';
+      }
+      for (const context of contexts) {
+        const note = context.querySelector('textarea').value;
+        context.querySelector('.snapshot-item-note').textContent = note.trim() ? note : '';
       }
       fields.classList.add('snapshot-text-ready');
+      sizePhotoHeaders();
       scroller.scrollTop = 0;
     } else {
       fields.classList.remove('snapshot-text-ready');
@@ -285,9 +307,13 @@ dialog:has(.preview-mode:checked){inset:0;margin:0 auto;height:100%;width:min(10
   }
   async function addPhoto(row, source) {
     const figure = document.createElement('figure');
-    const caption = node('figcaption', '写真を読み込み中…');
-    caption.className = 'photo-read-status';
-    caption.setAttribute('role', 'status');
+    const caption = document.createElement('figcaption');
+    const itemName = node('strong', row.querySelector('.check-row > span').textContent);
+    itemName.className = 'photo-item-name';
+    const filename = node('span', '写真を読み込み中…');
+    filename.className = 'photo-read-status';
+    filename.setAttribute('role', 'status');
+    caption.append(itemName, filename);
     const remove = actionButton('取り外す', 'photo-remove');
     remove.setAttribute('aria-label', '読み込み中の写真を取り外す');
     remove.onclick = () => figure.remove();
@@ -307,11 +333,11 @@ dialog:has(.preview-mode:checked){inset:0;margin:0 auto;height:100%;width:min(10
         finally { URL.revokeObjectURL(url); }
       }
       figure.prepend(image);
-      caption.textContent = name;
-      caption.className = '';
+      filename.textContent = name;
+      filename.className = 'photo-filename';
     } catch {
-      caption.textContent = name + 'を表示できません。JPEGまたはPNGの写真を追加してください。';
-      caption.className = 'photo-problem';
+      filename.textContent = name + 'を表示できません。JPEGまたはPNGの写真を追加してください。';
+      filename.className = 'photo-problem';
     }
   }
 
