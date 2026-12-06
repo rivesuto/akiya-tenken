@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f4">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>空き家の点検表｜株式会社リベスト</title>
+<style>
+:root{--paper:#faf9f4;--ink:#172e29;--pine:#215349;--muted:#52635c;--rule:#c8d1c8;--mint:#edf2eb;--amber:#d69b5f;--spring:cubic-bezier(.24,1.72,.42,1);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b56b30;outline-offset:3px}
+button{border:0}a{color:inherit}h1,h2,h3,p{margin:0}img{display:block}button,summary{touch-action:manipulation}[hidden]{display:none!important}
+.wrap{width:min(100% - 60px,960px);margin:auto}.mast{display:flex;align-items:center;justify-content:space-between;padding:21px 0 16px;border-bottom:2px solid var(--pine);font-size:14px;font-weight:700;letter-spacing:.04em}.mast small{font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding:50px 0 44px}.hero h1,h2{font-family:Arial,"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-weight:750}.hero h1{font-size:clamp(37px,4.6vw,56px);line-height:1.33;letter-spacing:.015em}.hero h1 span{display:block;white-space:nowrap}.hero img{width:100%;height:auto}.press{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;background:var(--pine);color:white;border:1px solid var(--pine);border-radius:3px;padding:10px 16px;min-height:44px;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #102f28;transition:transform .2s var(--spring),box-shadow .18s}
+.press:active,.press.down{transform:translateY(3px);box-shadow:0 1px 0 #102f28}.hero .press{margin-top:23px}.arrow{font-family:Arial,sans-serif;font-size:18px;line-height:1}
+.manual{padding:28px 0 30px;border-top:1px solid var(--ink)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}h2{font-size:clamp(26px,3.4vw,36px);line-height:1.3}
+.phases{display:flex;gap:4px;background:#e4e9e1;border-radius:3px;padding:4px}.phases a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;min-height:44px;border-radius:2px;background:transparent;font-size:14px;padding:5px 15px;font-weight:700;color:var(--muted);transition:background .18s,transform .22s var(--spring)}.phases a[aria-current=location]{background:var(--pine);color:white}.phases a:active{transform:scale(.94)}
+.step-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.step{margin:0;border:1px solid var(--rule);background:#fffefb;border-radius:2px;overflow:hidden;display:grid;grid-template-columns:1fr;align-content:start}.step-heading{padding:16px 19px 13px;display:flex;gap:14px;align-items:center}.step-heading span{color:var(--pine);font:700 29px/1 Arial,sans-serif;letter-spacing:-.05em;min-width:1.3em}.step h3{font-size:clamp(17px,2vw,21px);letter-spacing:.01em}.step img{width:100%;height:132px;background:var(--mint);object-fit:contain}.step-copy{padding:15px 19px 19px;line-height:1.7}.step-copy p+p{margin-top:3px}.weather{font-size:13px;color:var(--muted);margin-top:14px}
+.rental{border-top:1px solid var(--rule);padding:26px 0 36px}.rental details{margin:0;border-bottom:1px solid var(--rule)}.rental summary{cursor:pointer;list-style:none;min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:17px;font-weight:700}.rental summary::-webkit-details-marker{display:none}.rental summary::after{content:"＋";font-size:22px;color:var(--pine)}.rental details[open] summary::after{content:"−"}.details-copy{max-width:680px;padding:2px 0 18px}.details-copy ul{padding-left:1.3em;margin:8px 0}.details-copy p{margin:8px 0}.details-copy small{display:block;font-size:12px;color:var(--muted);margin:16px 0 0}.details-copy .press{margin:8px 0}.rental h2{margin-bottom:10px}
+.check-dock{position:sticky;bottom:0;z-index:2;background:#faf9f4f7;border-top:1px solid var(--rule);padding:10px 0 calc(11px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}.dock-inner{display:flex;align-items:center;justify-content:space-between;gap:14px}.dock-status{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted)}.dock-status b{color:var(--ink);font-variant-numeric:tabular-nums}.dots{display:flex;gap:3px}.dots i{width:7px;height:7px;border:1px solid #8a9a90;border-radius:50%}.dots i.set{background:var(--pine);border-color:var(--pine)}
+dialog{--dy:0px;position:fixed;inset:auto 0 0;padding:0;margin:0 auto;border:1px solid #bdc9bd;border-bottom:none;border-radius:22px 22px 0 0;background:#fcfbf7;color:var(--ink);width:min(100%,610px);max-width:100%;max-height:none;box-shadow:0 -12px 60px #172e2926;overflow:visible;transform:translate3d(0,var(--dy),0);will-change:transform}
+dialog::backdrop{background:rgba(13,34,28,.38)}.sheet-shell{display:flex;flex-direction:column;max-height:min(87vh,770px);max-height:min(87dvh,770px)}.handle{cursor:grab;touch-action:none;padding:10px 0 6px;display:flex;justify-content:center;user-select:none}.handle::before{content:"";width:44px;height:5px;border-radius:6px;background:#9bada2}.handle:active{cursor:grabbing}.sheet-head{padding:0 24px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}.sheet-head h2{font-size:26px}.close{width:44px;height:44px;border-radius:50%;background:#e8ede6;color:var(--pine);font-size:25px;line-height:1}.close:active{transform:scale(.94)}.sheet-scroll{overflow:auto;overscroll-behavior:contain;padding:2px 24px calc(20px + env(safe-area-inset-bottom))}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:11px}.dates label,.notes{display:grid;gap:5px;font-weight:700;font-size:14px}.dates input,textarea{background:white;border:1px solid #a9b8ac;border-radius:6px;min-width:0;width:100%;padding:8px;color:var(--ink);min-height:43px;font-size:16px;line-height:1.35}
+.check-table{margin:15px 0}.check-row{display:grid;grid-template-columns:minmax(0,1fr) 57px 57px;align-items:center;text-align:center;min-height:46px;border-bottom:1px solid var(--rule)}.check-row>span:first-child{text-align:left;font-size:15px}.check-row.head{font-size:12px;color:var(--muted);font-weight:700;min-height:25px}.check-row.head>span:first-child{font-size:12px}.switch{position:relative;width:52px;height:45px;padding:0;background:transparent;border-radius:6px;justify-self:center;display:grid;place-items:center}.track{display:block;width:39px;height:23px;border:1px solid #8e9e91;border-radius:18px;background:#e4e9e2;box-shadow:inset 0 1px 2px #172e2915;transition:background .2s}.thumb{position:absolute;top:calc(50% - 8px);left:10px;width:16px;height:16px;display:grid;place-items:center;background:white;border-radius:50%;box-shadow:0 1px 3px #18312660;transition:transform .42s var(--spring);font:700 14px/1 Arial;color:transparent}.switch input:checked~.track{background:var(--pine);border-color:var(--pine)}.switch.attn input:checked~.track{background:#ad652c;border-color:#965626}.switch input:checked~.thumb{transform:translateX(16px);color:var(--ink)}.switch:active .track{scale:.95}.notes textarea{min-height:79px;resize:vertical}
+@media(max-width:680px){.wrap{width:calc(100% - 36px)}.mast{padding:15px 0 12px}.mast small{font-size:10px}.hero{grid-template-columns:1fr;gap:17px;padding:27px 0 24px}.hero h1{font-size:clamp(34px,8vw,43px)}.hero h1 span:first-child{font-size:.83em}.hero img{max-height:146px;object-fit:contain;background:var(--mint)}.hero .press{margin-top:15px}.manual{padding:23px 0}.section-head{display:block;margin-bottom:14px}.phases{margin-top:14px}.phases a{flex:1;padding:5px 3px}.step-grid{grid-template-columns:1fr;gap:12px}.step{display:grid;grid-template-columns:100px 1fr;align-items:center;column-gap:12px;padding:13px 12px}.step-heading{grid-column:1/-1;padding:0 0 11px;gap:9px}.step img{width:100px;height:80px;border-radius:3px}.step-copy{padding:0;font-size:14px;line-height:1.6}.weather{font-size:12px}.rental{padding:22px 0}.sheet-head{padding:0 16px 8px}.sheet-scroll{padding-left:16px;padding-right:16px}.check-row{grid-template-columns:minmax(0,1fr) 49px 49px}.check-row>span:first-child{font-size:14px}.dock-status{gap:6px}.dock-inner .press{min-height:40px;padding:6px 12px}.dots{gap:2px}.dots i{width:6px;height:6px}}
+@media(max-width:355px){.step{grid-template-columns:83px 1fr;gap:7px}.step img{width:83px}.dots{display:none}.wrap{width:calc(100% - 28px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:0s!important;animation:none!important}}
+.contents{border-top:1px solid var(--ink);padding:19px 0 24px;display:grid;grid-template-columns:135px 1fr;gap:16px}.contents h2{font-size:23px}.contents-list{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.contents-list a{text-decoration:none;background:transparent;border-bottom:1px solid var(--rule);padding:7px 0;min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;font-size:14px;font-weight:600;line-height:1.4}.contents-list span{color:var(--pine);font-size:17px}.contents-list a:active{color:var(--pine);transform:translateY(2px)}.contents-list a:hover{color:var(--pine);border-color:var(--pine)}
+@media(max-width:680px){.contents{display:block;padding:16px 0 19px}.contents h2{font-size:21px;margin-bottom:6px}.contents-list{column-gap:15px}.contents-list a{font-size:13px;min-height:44px}.hero img{max-height:125px}}
+.check-dock{padding:0}
+.check-dock .dock-inner{justify-content:flex-end;min-height:44px;padding:7px 0 calc(9px + env(safe-area-inset-bottom))}
+.dock-button{display:inline-flex;align-items:center;gap:10px;background:transparent;text-align:left}
+@media(max-width:680px){.dock-button .dock-status{display:none}}
+.dock-button:active .press{transform:translateY(3px);box-shadow:0 1px 0 #102f28}
+.step img{height:152px}
+.step-copy strong{color:#174a40;font-weight:750;background:linear-gradient(transparent 79%,#dce9d9 79%)}
+.inline-record{padding:0 .05em;border:0;background:transparent;color:var(--pine);font-weight:650;text-decoration:underline;text-underline-offset:.17em}
+@media(max-width:680px){
+  .step{grid-template-columns:1fr;gap:0;padding:0}
+  .step-heading{padding:14px 15px 11px}
+  .step img{width:100%;height:132px;border-radius:0}
+  .step-copy{padding:12px 15px 15px;font-size:15px;line-height:1.65}
+}
+.message-example{margin:16px 0;padding:12px 16px;background:var(--mint);border-left:3px solid var(--pine)}.message-example h3{font-size:15px;color:var(--pine)}.message-example p{margin:5px 0 0}
+.rental-hero{display:grid;grid-template-columns:minmax(0,1fr) clamp(100px,16%,138px);grid-template-areas:"title image" "copy image";align-items:center;gap:14px 24px;background:#204f45;color:white;padding:30px clamp(20px,4vw,38px)}
+.rental-hero h2{grid-area:title;margin:0;font-size:clamp(36px,4.4vw,46px);line-height:1.22}.rental-hero h2 span,.rental-hero strong span{display:inline-block}.rental-hero p{grid-area:copy;margin:0;color:#e2ede5;font-size:17px}.rental-hero strong{display:block;margin-top:4px;color:#fff;font-size:clamp(21px,2.5vw,27px);line-height:1.45}.rental-hero img{grid-area:image;display:block;width:100%;height:auto}
+.topic-heading{font-size:22px;margin:26px 0 12px}.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--pine);border-bottom:1px solid var(--rule)}
+.topic-link{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:12px 6px;padding:18px 16px;text-decoration:none;color:var(--ink);transition:background .16s,transform .2s}
+.topic-link+.topic-link{border-left:1px solid var(--rule)}.topic-link img{grid-column:1/-1}.topic-link strong,.topic-link small{display:block}.topic-link strong{font-size:23px;line-height:1.4}.topic-link small{color:var(--muted);font-size:16px;margin-top:6px}.topic-arrow{color:var(--pine);font:600 20px/1 Arial,sans-serif}.topic-link:hover,.topic-link:focus-visible{background:var(--mint)}.topic-link:active{background:#dbe7dc;transform:translateY(2px)}
+.other-topics{font-size:14px;max-width:52ch;margin:18px 0 12px}
+@media(max-width:680px){
+  .rental-hero{grid-template-columns:minmax(0,1fr) clamp(48px,14vw,64px);grid-template-areas:"title image" "copy copy";gap:16px 10px;padding:24px 18px}
+  .rental-hero h2{font-size:clamp(30px,8.5vw,38px)}.rental-hero p{font-size:16px}.rental-hero strong{font-size:clamp(20px,5.5vw,24px)}
+  .topic-heading{font-size:21px;margin:24px 0 10px}.topic-list{grid-template-columns:1fr}
+  .topic-link{grid-template-columns:40px minmax(0,1fr) 18px;gap:12px;padding:18px 4px}.topic-link img{grid-column:auto;width:40px;height:40px}
+  .topic-link+.topic-link{border-left:0;border-top:1px solid var(--rule)}.topic-link strong{font-size:21px;text-wrap:balance}.topic-link small{font-size:15px}
+}
+.phase-panel{scroll-margin-top:90px}
+.phase-panel+.phase-panel{margin-top:24px}
+.phase-heading{margin:0 0 10px}
+.phase-tabs .phase-heading{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.phase-tabs .phase-panel{margin-top:0}
+.phase-tabs .phase-panel~.phase-panel:not(:target),
+.phase-tabs:has(.phase-panel:target) .phase-panel:not(:target){display:none}
+@media(max-width:680px){.phase-panel{scroll-margin-top:125px}}
+.dock-button{text-decoration:none}
+.switch input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;z-index:1;cursor:pointer}
+.switch input:focus-visible~.track{outline:3px solid #b56b30;outline-offset:2px}
+#inspection{padding:24px 0;border-top:1px solid var(--rule)}
+#inspection .sheet-shell{max-height:none}
+#inspection .sheet-scroll{overflow:visible}
+#inspection .handle,#inspection .close,.has-sheet #inspection:not(:target){display:none}
+body:has(#inspection:target) .check-dock{position:static}
+.record-fields{border:0;margin:0;padding:0;min-width:0}
+.inspection-item{border-bottom:1px solid var(--rule);padding:0 0 6px}
+.inspection-item .check-row{border:0}
+.photo-actions,.photo-inputs-ready #camera-help{display:none}
+.photo-inputs-ready .photo-actions{display:flex;flex-wrap:wrap;gap:4px}
+#camera-help{margin:8px 0 12px}
+.photo-read-status,.photo-problem{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.photo-picker{display:inline-flex;align-items:center;position:relative;min-height:44px;max-width:100%;padding:0 12px;color:var(--pine);font-size:14px;font-weight:700;cursor:pointer}
+.photo-picker span{border-bottom:1px solid #a8bcae;line-height:1.5}
+.photo-picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.photo-picker:focus-within{outline:2px solid var(--pine);outline-offset:-2px;border-radius:3px}
+.camera-start{background:transparent;font-family:inherit}
+.item-camera{margin:4px 0 12px;border:1px solid var(--rule);border-radius:5px;background:white;padding:12px}
+.item-camera video{display:block;width:100%;max-height:44vh;object-fit:contain;border-radius:3px;background:#14271f}
+.item-camera h3,.item-camera h4{font-size:16px;color:var(--pine);margin:0 0 8px}
+.camera-status{font-size:14px;margin:6px 0;color:var(--muted)}
+.camera-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+.camera-controls button{border-radius:3px;padding:8px 14px;min-height:44px;font-weight:700}
+.camera-shutter{background:var(--pine);color:white}
+.camera-shutter:disabled{background:#dce4dd;color:#4c5d54}
+.camera-cancel{background:var(--mint);color:var(--pine)}
+.photo-grid:empty{display:none}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin:10px 0}
+.photo-grid figure{margin:0;min-width:0}.photo-grid img{width:100%;height:90px;object-fit:cover;background:var(--mint);border-radius:3px}
+.photo-grid figcaption{font-size:12px;overflow-wrap:anywhere}.photo-grid button{background:transparent;color:var(--pine);text-decoration:underline;padding:5px;min-height:36px}
+.record-help{font-size:13px;color:var(--muted);margin-top:7px}
+.sheet-scroll{min-height:0}
+.record-fields legend{padding:0;margin-bottom:10px;font-size:18px;font-weight:700}
+.preview-mode{position:absolute;width:1px;height:1px;margin:0;padding:0;clip-path:inset(50%);overflow:hidden}
+.snapshot,.snapshot-value{display:none}
+.preview-action{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+.preview-action label,#preview-back{cursor:pointer;touch-action:manipulation}
+.preview-action small{color:var(--muted);font-size:13px}
+.preview-mode:focus-visible~.sheet-scroll :is(#preview-open,#preview-back){outline:3px solid #a56232;outline-offset:3px}
+dialog:has(.preview-mode:checked){inset:0;margin:0 auto;height:100%;width:min(100%,610px);max-height:none;transform:none!important;border:0;border-radius:0;background:var(--paper)}
+.preview-mode:checked~.sheet-head,.preview-mode:checked~.handle{display:none}
+#preview-mode:checked~.sheet-scroll{position:fixed;inset:0;z-index:5;overflow:auto;overscroll-behavior:contain;background:var(--paper);padding:max(12px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));scroll-behavior:auto}
+#preview-mode:checked~.sheet-scroll>*{max-width:550px;margin-inline:auto}
+.preview-mode:checked~.sheet-scroll :is(.preview-action,#camera-help,.photo-actions,.item-camera,.photo-grid button,legend){display:none!important}
+.preview-mode:checked~.sheet-scroll .snapshot{display:block;border-bottom:2px solid var(--pine);padding:0 0 9px}
+.snapshot-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--pine);font-size:13px;font-weight:700}
+#preview-back{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+.snapshot h2{font-size:26px;line-height:1.25}
+.preview-mode:checked~.sheet-scroll .record-fields{border:0;padding-top:12px;opacity:1}
+.preview-mode:checked~.sheet-scroll .dates{gap:12px}
+.preview-mode:checked~.sheet-scroll :is(.dates label,.notes){gap:2px;color:var(--muted);font-size:13px}
+.preview-mode:checked~.sheet-scroll :is(.dates input,.notes textarea,.snapshot-value){min-height:0;border:0;border-radius:0;padding:0;background:transparent;color:var(--ink);font-family:inherit;font-size:16px;font-weight:500;line-height:1.5}
+.preview-mode:checked~.sheet-scroll .dates input{pointer-events:none}
+.preview-mode:checked~.sheet-scroll .dates input::-webkit-calendar-picker-indicator{display:none}
+.preview-mode:checked~.sheet-scroll .check-table{margin:12px 0}
+.preview-mode:checked~.sheet-scroll .inspection-item{padding:0}
+.preview-mode:checked~.sheet-scroll .check-row{min-height:35px;grid-template-columns:minmax(0,1fr) 45px 52px}
+.preview-mode:checked~.sheet-scroll .check-row.head{min-height:23px;color:var(--pine)}
+.preview-mode:checked~.sheet-scroll .switch{width:100%;height:30px;pointer-events:none}
+.preview-mode:checked~.sheet-scroll .thumb{display:none}
+.preview-mode:checked~.sheet-scroll .track{width:28px;height:22px;line-height:22px;background:transparent!important;border:0;box-shadow:none;font-weight:700}
+.preview-mode:checked~.sheet-scroll .track::after{content:"—";color:#727e77}
+.preview-mode:checked~.sheet-scroll .switch input:checked~.track::after{content:"✓";color:var(--pine)}
+.preview-mode:checked~.sheet-scroll .attn input:checked~.track::after{color:#913e1d}
+.preview-mode:checked~.sheet-scroll .notes textarea{height:6em;field-sizing:content;resize:vertical}
+@supports(field-sizing:content){.preview-mode:checked~.sheet-scroll .notes textarea{height:auto;min-height:3em;resize:none}}
+.preview-mode:checked~.sheet-scroll .snapshot-text-ready :is(.dates input,.notes textarea){display:none}
+.preview-mode:checked~.sheet-scroll .snapshot-text-ready .snapshot-value{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.preview-mode:checked~.sheet-scroll .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:2px 0 10px}
+.preview-mode:checked~.sheet-scroll .photo-grid figure:only-child{grid-column:1/-1}
+.preview-mode:checked~.sheet-scroll .photo-grid img{width:100%;height:auto;max-height:32vh;object-fit:contain;background:var(--mint);border-radius:3px}
+.preview-mode:checked~.sheet-scroll .photo-grid figcaption{line-height:1.35;color:var(--muted)}
+.wrap{width:min(100% - 32px,560px)}
+.mast{padding:14px 0 10px;font-size:14px}
+#inspection{border:0;padding:20px 0}
+.sheet-head,.sheet-scroll{padding-inline:0}
+.sheet-head h1{font-size:clamp(26px,6vw,34px);line-height:1.25;margin:0 0 10px}
+.record-fields legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.notes{margin-top:14px}
+.record-fields .dates label,.record-fields .notes,.check-row:not(.head)>span:first-child{font-size:16px}
+.dates input,.notes textarea{font-size:16px;line-height:1.5;border-color:#86998e}
+.notes textarea{min-height:64px}
+.photo-actions .photo-picker{border:1px solid var(--pine);border-radius:4px;min-height:44px;font-size:16px}
+.photo-actions .photo-picker span{border:0}
+.photo-actions .camera-start,.photo-actions .photo-picker:has([capture]){background:var(--mint)}
+.photo-inputs-ready .photo-actions{gap:8px;margin:2px 0 6px}
+.item-camera{display:grid;grid-template-rows:auto clamp(130px,33vh,270px) 1.5em auto}
+@supports(height:1svh){.item-camera{grid-template-rows:auto clamp(130px,33svh,270px) 1.5em auto}}
+.item-camera video{grid-row:2;width:100%;height:100%;max-height:none;object-fit:contain}
+.item-camera .camera-status{grid-row:3;align-self:center;margin:0;line-height:1.5}
+.item-camera .camera-controls{grid-row:4}
+.item-camera:has(video[hidden]) .camera-status{grid-row:2;align-self:stretch;display:grid;align-content:center;padding:12px;background:var(--mint)}
+.preview-action{margin-top:20px}
+.preview-action .press{justify-content:center;width:100%;min-height:48px;font-size:16px}
+.preview-mode:checked~.sheet-scroll .notes{margin-top:8px}
+.preview-mode:checked~.sheet-scroll .record-fields{display:flex;flex-direction:column}
+.preview-mode:checked~.sheet-scroll .notes{order:1}
+.preview-mode:checked~.sheet-scroll .check-row:not(.head)>span:first-child{font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><span>株式会社リベスト</span></header>
+<main><section id="inspection" aria-labelledby="sheet-title"><div class="sheet-shell">
+<input id="preview-mode" class="preview-mode" type="checkbox" aria-label="スクショ用に表示" aria-controls="record-fields" autocomplete="off">
+<div class="sheet-head"><h1 id="sheet-title">空き家の点検表</h1></div><div class="sheet-scroll">
+<header class="snapshot"><div class="snapshot-bar"><span>株式会社リベスト</span><label id="preview-back" for="preview-mode">入力に戻る</label></div><h2>空き家の見回り記録</h2></header>
+<fieldset class="record-fields" id="record-fields"><legend>今回の点検</legend>
+<div class="dates"><label>訪問日<input type="date" id="visit" autocomplete="off"><span class="snapshot-value" id="snapshot-visit"></span></label><label>次の訪問日<input type="date" id="next" autocomplete="off"><span class="snapshot-value" id="snapshot-next"></span></label></div>
+<label class="notes">ひとことメモ<textarea id="memo" autocomplete="off" rows="2" placeholder="例：台所の下に水漏れ"></textarea><span class="snapshot-value" id="snapshot-memo"></span></label>
+<div class="check-table"><div class="check-row head" aria-hidden="true"><span>確認項目</span><span>済</span><span>要対応</span></div><div id="rows"><p class="record-help" id="camera-help">このプレビューでは撮影できません。写真付きの点検には、手順書をブラウザで開いてください。</p><div class="inspection-item" data-item="roof"><div class="check-row"><span>瓦のずれ・塀の傾き</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="0-done" aria-label="瓦のずれ・塀の傾き・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="0-attention" aria-label="瓦のずれ・塀の傾き・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="瓦のずれ・塀の傾きの写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="瓦のずれ・塀の傾きの写真を選ぶ"></label></div><div class="photo-grid" aria-label="瓦のずれ・塀の傾きの写真"></div></div><div class="inspection-item" data-item="path"><div class="check-row"><span>郵便物・通路</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="1-done" aria-label="郵便物・通路・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="1-attention" aria-label="郵便物・通路・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="郵便物・通路の写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="郵便物・通路の写真を選ぶ"></label></div><div class="photo-grid" aria-label="郵便物・通路の写真"></div></div><div class="inspection-item" data-item="ventilation"><div class="check-row"><span>室内の換気</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="2-done" aria-label="室内の換気・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="2-attention" aria-label="室内の換気・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="室内の換気の写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="室内の換気の写真を選ぶ"></label></div><div class="photo-grid" aria-label="室内の換気の写真"></div></div><div class="inspection-item" data-item="drain"><div class="check-row"><span>排水・水漏れ</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="3-done" aria-label="排水・水漏れ・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="3-attention" aria-label="排水・水漏れ・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="排水・水漏れの写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="排水・水漏れの写真を選ぶ"></label></div><div class="photo-grid" aria-label="排水・水漏れの写真"></div></div><div class="inspection-item" data-item="stains"><div class="check-row"><span>天井・窓際の雨じみ</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="4-done" aria-label="天井・窓際の雨じみ・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="4-attention" aria-label="天井・窓際の雨じみ・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="天井・窓際の雨じみの写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="天井・窓際の雨じみの写真を選ぶ"></label></div><div class="photo-grid" aria-label="天井・窓際の雨じみの写真"></div></div><div class="inspection-item" data-item="locks"><div class="check-row"><span>止水・窓と玄関の施錠</span><label class="switch"><input type="checkbox" role="switch" autocomplete="off" name="5-done" aria-label="止水・窓と玄関の施錠・済"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label><label class="switch attn"><input type="checkbox" role="switch" autocomplete="off" name="5-attention" aria-label="止水・窓と玄関の施錠・要対応"><span class="track" aria-hidden="true"></span><span class="thumb" aria-hidden="true">×</span></label></div><div class="photo-actions"><label class="photo-picker"><span>写真を撮る</span><input type="file" accept="image/*" capture="environment" aria-label="止水・窓と玄関の施錠の写真を撮る"></label><label class="photo-picker"><span>写真を選ぶ</span><input type="file" accept="image/*" multiple aria-label="止水・窓と玄関の施錠の写真を選ぶ"></label></div><div class="photo-grid" aria-label="止水・窓と玄関の施錠の写真"></div></div></div></div>
+
+<div class="preview-action"><label id="preview-open" class="press" for="preview-mode">スクショ用に表示</label><small>表示した点検表をスマホでスクリーンショットしてください。</small></div>
+</fieldset>
+</div></div></section></main>
+</div>
+<script>
+(() => {
+  const sheet = document.querySelector('.sheet-shell');
+  const mode = document.getElementById('preview-mode');
+  const scroller = sheet.querySelector('.sheet-scroll');
+  const fields = document.getElementById('record-fields');
+  for (const id of ['preview-open','preview-back']) {
+    const action = document.getElementById(id);
+    action.setAttribute('role','button');
+    action.tabIndex = 0;
+    action.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      mode.click();
+      document.getElementById(mode.checked ? 'preview-back' : 'preview-open').focus({preventScroll:true});
+    });
+  }
+  mode.addEventListener('change', () => {
+    if (mode.checked) {
+      for (const key of ['visit','next','memo']) {
+        const value = document.getElementById(key).value;
+        document.getElementById('snapshot-' + key).textContent =
+          (key === 'memo' ? value : value.split('-').join('/')) || '—';
+      }
+      fields.classList.add('snapshot-text-ready');
+      scroller.scrollTop = 0;
+    } else {
+      fields.classList.remove('snapshot-text-ready');
+      document.getElementById('preview-open').scrollIntoView({block:'nearest', behavior:'instant'});
+    }
+  });
+})();
+</script>
+<script>(() => {
+  'use strict';
+  const get = id => document.getElementById(id);
+  const rows = Array.from(document.querySelectorAll('#rows .inspection-item'));
+
+  function node(tag, text) {
+    const result = document.createElement(tag);
+    result.textContent = text;
+    return result;
+  }
+
+  function progress() {
+    const dots = document.querySelectorAll('.dots i');
+    if (!dots.length) return;
+    let count = 0;
+    rows.forEach((row, index) => {
+      const marked = !!row.querySelector('input[type="checkbox"]:checked');
+      dots[index].classList.toggle('set', marked);
+      if (marked) count++;
+    });
+    get('count').textContent = count + ' / ' + rows.length;
+    document.querySelector('.dots').hidden = false;
+  }
+
+  function readDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error);
+      reader.onabort = () => reject(new Error('aborted'));
+      reader.readAsDataURL(file);
+    });
+  }
+  function loadImage(image, src) {
+    return new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => reject(new Error('image unavailable'));
+      image.src = src;
+    });
+  }
+  async function previewData(file) {
+    if (file.size < 250000 && /^image\/(jpeg|png|gif|webp)$/i.test(file.type)) return readDataUrl(file);
+    let url, original;
+    try {
+      const image = new Image();
+      try {
+        url = URL.createObjectURL(file);
+        await loadImage(image, url);
+      } catch {
+        original = await readDataUrl(file);
+        await loadImage(image, original);
+      }
+      const scale = Math.min(1, 1400 / Math.max(image.naturalWidth, image.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      const context = canvas.getContext('2d');
+      context.fillStyle = 'white';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL('image/jpeg', 0.8);
+    } catch { return original || readDataUrl(file); }
+    finally { if (url) URL.revokeObjectURL(url); }
+  }
+  async function addPhoto(row, source) {
+    const figure = document.createElement('figure');
+    const caption = node('figcaption', '写真を読み込み中…');
+    caption.className = 'photo-read-status';
+    caption.setAttribute('role', 'status');
+    const remove = actionButton('取り外す', 'photo-remove');
+    remove.setAttribute('aria-label', '読み込み中の写真を取り外す');
+    remove.onclick = () => figure.remove();
+    figure.append(caption, remove);
+    row.querySelector('.photo-grid').append(figure);
+    let name = '点検写真';
+    try {
+      const file = await source;
+      if (file.name) name = file.name;
+      remove.setAttribute('aria-label', name + 'を取り外す');
+      const image = new Image();
+      image.alt = name;
+      try { await loadImage(image, await previewData(file)); }
+      catch {
+        const url = URL.createObjectURL(file);
+        try { await loadImage(image, url); }
+        finally { URL.revokeObjectURL(url); }
+      }
+      figure.prepend(image);
+      caption.textContent = name;
+      caption.className = '';
+    } catch {
+      caption.textContent = name + 'を表示できません。JPEGまたはPNGの写真を追加してください。';
+      caption.className = 'photo-problem';
+    }
+  }
+
+  let activeCamera = null;
+  function stopVideo(camera) {
+    if (camera.stream) {
+      for (const track of camera.stream.getTracks()) track.stop();
+      camera.stream = null;
+    }
+    camera.video.srcObject = null;
+  }
+  function closeCamera(restoreFocus = false) {
+    const camera = activeCamera;
+    if (!camera) return;
+    activeCamera = null;
+    stopVideo(camera);
+    camera.panel.remove();
+    camera.nativeLabel.hidden = true;
+    camera.start.hidden = false;
+    if (restoreFocus) camera.start.focus({preventScroll: true});
+  }
+  function actionButton(text, className) {
+    const button = node('button', text);
+    button.className = className;
+    button.type = 'button';
+    return button;
+  }
+  async function openCamera(row, title, start, nativeLabel) {
+    closeCamera();
+    const panel = document.createElement('section');
+    panel.className = 'item-camera';
+    panel.setAttribute('aria-label', title + 'のカメラ');
+    const video = document.createElement('video');
+    video.autoplay = true;
+    video.muted = true;
+    video.playsInline = true;
+    const status = node('p', 'カメラを起動中…');
+    status.className = 'camera-status';
+    status.setAttribute('role', 'status');
+    const shutter = actionButton('撮影する', 'camera-shutter');
+    shutter.disabled = true;
+    const cancel = actionButton('閉じる', 'camera-cancel');
+    const controls = document.createElement('div');
+    controls.className = 'camera-controls';
+    controls.append(shutter, cancel);
+    panel.append(node('h4', title), video, status, controls);
+    row.querySelector('.photo-actions').after(panel);
+    const camera = {start, nativeLabel, panel, video, stream: null};
+    activeCamera = camera;
+    nativeLabel.hidden = false;
+    start.hidden = true;
+    cancel.focus({preventScroll: true});
+    panel.scrollIntoView({block: 'nearest'});
+    cancel.onclick = () => closeCamera(true);
+    function cameraUnavailable() {
+      if (activeCamera !== camera) return;
+      stopVideo(camera);
+      video.hidden = shutter.hidden = true;
+      status.textContent = 'カメラを開けませんでした。「端末のカメラで撮る」を押してください。';
+    }
+    function ready() {
+      if (activeCamera === camera && video.readyState >= 2 && video.videoWidth && video.videoHeight) {
+        shutter.disabled = false;
+        status.textContent = '';
+      }
+    }
+    video.addEventListener('loadeddata', ready);
+    video.addEventListener('playing', ready);
+    shutter.onclick = () => {
+      if (activeCamera !== camera || shutter.disabled) return;
+      shutter.disabled = true;
+      const canvas = document.createElement('canvas');
+      try {
+        const scale = Math.min(1, 1920 / Math.max(video.videoWidth, video.videoHeight));
+        canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+        canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+      } catch { cameraUnavailable(); return; }
+      const name = title + '_' + new Date().toLocaleTimeString('ja-JP', {hour12:false}).replaceAll(':', '-') + '.jpg';
+      // Register the shot before encoding finishes so the preview includes a shot that is still encoding.
+      const picture = new Promise((resolve, reject) => canvas.toBlob(blob => {
+        if (blob) resolve(new File([blob], name, {type: 'image/jpeg'}));
+        else reject(new Error('写真を作成できませんでした。'));
+      }, 'image/jpeg', 0.88));
+      closeCamera(true);
+      addPhoto(row, picture);
+    };
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {facingMode: {ideal: 'environment'}, width: {ideal: 1920}, height: {ideal: 1440}},
+        audio: false
+      });
+      if (activeCamera !== camera || document.hidden) {
+        for (const track of stream.getTracks()) track.stop();
+        if (activeCamera === camera) closeCamera();
+        return;
+      }
+      camera.stream = stream;
+      for (const track of stream.getVideoTracks()) track.addEventListener('ended', cameraUnavailable, {once:true});
+      video.srcObject = stream;
+      await video.play();
+      ready();
+    } catch { cameraUnavailable(); }
+  }
+  function enableCamera(row) {
+    if (location.protocol !== 'https:' || !navigator.mediaDevices?.getUserMedia) return;
+    const input = row.querySelector('input[capture]');
+    const nativeLabel = input.closest('label');
+    const title = row.querySelector('.check-row > span').textContent;
+    const start = actionButton('', 'photo-picker camera-start');
+    start.append(node('span', '写真を撮る'));
+    start.setAttribute('aria-label', title + 'の写真を撮る');
+    nativeLabel.before(start);
+    nativeLabel.classList.add('camera-native');
+    nativeLabel.querySelector('span').textContent = '端末のカメラで撮る';
+    input.setAttribute('aria-label', title + 'を端末のカメラで撮る');
+    nativeLabel.hidden = true;
+    start.onclick = () => openCamera(row, title, start, nativeLabel);
+    input.addEventListener('click', () => {
+      const camera = activeCamera;
+      if (camera?.nativeLabel !== nativeLabel) return;
+      stopVideo(camera);
+      // Let this real, user-tapped file input launch the native camera first.
+      setTimeout(() => { if (activeCamera === camera) closeCamera(); }, 0);
+    });
+  }
+  get('close')?.addEventListener('click', () => closeCamera());
+  get('preview-mode').addEventListener('change', () => closeCamera());
+  get('sheet')?.addEventListener('close', () => closeCamera());
+  window.addEventListener('pagehide', () => closeCamera());
+  document.addEventListener('visibilitychange', () => { if (document.hidden && activeCamera?.stream) closeCamera(); });
+  for (const row of rows) {
+    enableCamera(row);
+    for (const input of row.querySelectorAll('input[type=file]')) {
+      input.addEventListener('change', async () => {
+        const files = Array.from(input.files);
+        if (!files.length) return;
+        for (const file of files) await addPhoto(row, file);
+        if (input.files[0] === files[0]) input.value = '';
+      });
+    }
+  }
+  get('rows').classList.add('photo-inputs-ready');
+  get('rows').addEventListener('change', event => {
+    if (event.target.matches('input[type="checkbox"]')) progress();
+  });
+  progress();
+})();</script>
+</body>
+</html>
